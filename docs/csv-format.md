@@ -339,6 +339,16 @@ Validation:
 - When the Funding plugin's `enableGrantIdValidation` setting is on, each `FunderIdentification` (when provided) must be a Crossref Funder Registry DOI matching `https://doi.org/10.13039/...`
 - Rows that fail funder validation are written to the `invalid_*.csv` file
 
+### HTML tags in metadata
+
+When preparing article metadata, you can include the same HTML tags as those allowed in your installation's configuration. By default, the allowed tags in OJS 3.3/3.4/3.5 metadata other than article title are as follows:
+- allowed_html:	`a[href|target|title],em,strong,cite,code,ul,ol,li[class],dl,dt,dd,b,i,u,img[src|alt],sup,sub,br,p`
+
+Additionally, starting in OJS 3.4/3.5, it is possible to include the following HTML tags in the title (these are not available in OJS 3.3):
+- allowed_title_html: `b,i,u,sup,sub`
+
+All other tags would be stripped. Note these restrictions only apply to HTML tags in article metadata and other web content, they do not apply to HTML tags used within HTML galleys.
+
 ### Locales
 
 For an import into OJS 3.3, see the [OJS 3.3 locales table](localesTable/ojs-33-locales.md). For an import into OJS 3.4, see the [OJS 3.4 locales table](localesTable/ojs-34-locales.md). For an import into OJS 3.5, see the [OJS 3.5 locales table](localesTable/ojs-35-locales.md).
