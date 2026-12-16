@@ -161,6 +161,9 @@ Make sure to follow this CSV structure with all headers present, including the n
 | issueNumber | No | Issue number | 1 | |
 | issueYear | No | Publication year | 2024 | |
 | issueDescription | No | Issue description | Special Edition | Optional |
+| issueGalleyFilenames | No | Semicolon-separated galley files for the whole issue | full-issue.pdf;toc.pdf | Optional. Each file must be in the import directory. See [Issue galleys and cover image](#issue-galleys-and-cover-image) |
+| issueGalleyLabels | No | Labels for the issue galleys | Full Issue;Table of Contents | Required when `issueGalleyFilenames` is filled. One non-empty label per file |
+| issueCoverImage | No | Issue cover image filename | issue-cover.png | Optional. Same rules as `coverImageFilename`: must be in the import directory and be a .gif, .jpg, .png or .webp file |
 | issuePublicationDate | No | Issue publication date | 2024-01-01 | Format: YYYY-MM-DD. When provided, sets the issue's publication date. Defaults to the import date if left empty |
 | submissionStatus | Header required | Whether readers can see the article | published | Leave empty to publish the article. See [Article status](#article-status) |
 | datePublished | Yes | Article date | 2024-01-15 | Format: YYYY-MM-DD. Required for version 1. The same cell is used differently for each article status. See [Article status](#article-status) |
@@ -189,6 +192,15 @@ Make sure to follow this CSV structure with all headers present, including the n
 ### Current issue
 
 After the import, published issues are ordered by year, then volume, then number, newest first. The first issue in that order normally becomes the journal's current issue. The current issue is left unchanged when that first issue came from this import and an issue already in the journal has a later publication date than the imported issues. The issue order is still updated. The comparison uses each issue's publication date (`issuePublicationDate` for issues in the import).
+
+### Issue galleys and cover image
+
+`issueGalleyFilenames`, `issueGalleyLabels` and `issueCoverImage` belong to the issue, not to the article on the row. They work the same way in OJS 3.3, 3.4 and 3.5.
+
+- Each file in `issueGalleyFilenames` becomes an issue galley, with the label in the same position of `issueGalleyLabels`. For example, `full-issue.pdf;toc.pdf` with `Full Issue;Table of Contents`.
+- The galleys and the cover image are saved in the row's `locale`. To add a galley or cover in another language, fill the columns on a row in that locale.
+- Several articles in the same issue can repeat these columns. An issue galley is added only once per label and locale, and the first cover image for a locale is kept. Galleys and covers that the issue already has are never replaced.
+- A dry run checks the files and labels but does not save anything.
 
 ### Finding your journalPath
 

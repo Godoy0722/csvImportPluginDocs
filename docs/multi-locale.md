@@ -33,6 +33,7 @@ The system will:
    - First locale import (base): Requires ALL mandatory fields (`journalPath`, `locale`, `articleTitle`, `authors`, `datePublished`)
    - Additional locale imports: Only require `versionIdentifier`, `version`, and `locale` (you can include other fields you want to translate)
    - Fields not provided will remain empty for that locale (they won't inherit from other locales), with the exception of the coverImage, which if not passed on a second locale but present on the first one, will inherit it from the first one.
+   - An additional locale stays in the issue of its first-locale row. Its `issueTitle` and `issueDescription` are saved as that issue's translation, so a translated issue title does not create a second issue.
 
 3. **Localized Fields**:
    The following fields support multi-locale data:
@@ -49,6 +50,8 @@ The system will:
    - Author affiliations
    - `issueTitle`
    - `issueDescription`
+   - `issueGalleyFilenames` and `issueGalleyLabels` (the issue galleys are saved in that row's `locale`)
+   - `issueCoverImage` (one issue cover per locale)
 
 4. **Non-Localized Fields**:
    These fields are shared across all locales:
