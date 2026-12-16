@@ -52,6 +52,7 @@ The system will:
    - `issueDescription`
    - `issueGalleyFilenames` and `issueGalleyLabels` (the issue galleys are saved in that row's `locale`)
    - `issueCoverImage` (one issue cover per locale)
+   - `sectionTitle` and `sectionAbbrev` (see [Sections in several locales](#sections-in-several-locales))
 
 4. **Non-Localized Fields**:
    These fields are shared across all locales:
@@ -105,6 +106,22 @@ The system will:
 - A galley keeps the locale from `galleyLocales` on the row that creates it. Leave that cell empty to use the article `locale` of that row. A later locale row does not change the galley's locale
 - The HTML galley keeps the locale from `htmlGalleyLocale` on the row that creates it. Leave that cell empty to use the article `locale`. Dependent files are not given a locale
 
+
+## Sections in several locales
+
+A section is identified by its `sectionAbbrev`. To give a section a title in another language, use the **same `sectionAbbrev`** in each locale's row and write the translated `sectionTitle`:
+
+| locale | versionIdentifier | sectionTitle | sectionAbbrev |
+|---|---|---|---|
+| en | bio-001 | Biology | BIOL |
+| pt_BR | bio-001 | Biologia | BIOL |
+
+The first row creates the section `Biology` (`BIOL`). The `pt_BR` row finds it by `BIOL` and adds `Biologia` as its Portuguese title, so the journal has one section with both titles instead of two sections.
+
+- The translation is added only when the section has no title in that locale yet. A section that already has a title in that locale keeps it.
+- A different `sectionAbbrev` means a different section, even if the titles are translations of each other.
+- Leaving both `sectionTitle` and `sectionAbbrev` empty in an additional locale row keeps the article in the section of its first-locale row, without adding a translated title.
+- To see the titles of each language, enable the language for **Forms** under **Settings → Website → Setup → Languages**. The section form then shows a title field per language.
 
 For a comprehensive example of multi-locale articles with versions, see [OJS 3.3](../examples/3.3/issues/multi_locale_single_version.csv), [OJS 3.4](../examples/3.4/issues/comprehensive_locale_version.csv), and [OJS 3.5](../examples/3.5/issues/multi_locale_single_version.csv).
 

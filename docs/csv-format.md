@@ -222,7 +222,7 @@ Only fill in the `doi` column if the article was **already published with a DOI 
 
 These describe how your content is organized in the journal. If a section or category named here does not exist yet, the importer creates it for you.
 
-- **`sectionTitle` / `sectionAbbrev`** — Sections are the divisions a journal uses to organize an issue's table of contents (for example `Articles`). You can see and manage your journal's sections under **Settings → Journal → Sections**. If the `sectionTitle` you provide does not match an existing section, the importer creates a new one, using `sectionAbbrev` as its abbreviation.
+- **`sectionTitle` / `sectionAbbrev`** — Sections are the divisions a journal uses to organize an issue's table of contents (for example `Articles`). You can see and manage your journal's sections under **Settings → Journal → Sections**. If the `sectionTitle` you provide does not match an existing section, the importer creates a new one, using `sectionAbbrev` as its abbreviation. To translate a section's title, repeat the same `sectionAbbrev` in the rows of the other locale with the translated `sectionTitle`; see [Sections in several locales](multi-locale.md#sections-in-several-locales).
 - **`categories`** — Categories are an optional way to group submissions across the journal. You can see and manage them under **Settings → Journal → Categories**. Provide one or more as a semicolon-separated list; any category that does not exist yet is created during import.
 - If you only need a simple table of contents, set `sectionTitle` (e.g. `Articles`) and leave `categories` empty.
 
