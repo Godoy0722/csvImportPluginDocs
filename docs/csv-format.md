@@ -193,6 +193,20 @@ Make sure to follow this CSV structure with all headers present, including the n
 
 After the import, published issues are ordered by year, then volume, then number, newest first. The first issue in that order normally becomes the journal's current issue. The current issue is left unchanged when that first issue came from this import and an issue already in the journal has a later publication date than the imported issues. The issue order is still updated. The comparison uses each issue's publication date (`issuePublicationDate` for issues in the import).
 
+### Article order
+
+After the import, the articles of every issue that received rows are put in order on the issue's table of contents. This covers all the articles in that issue, including those that were already there before the import. It works the same way in OJS 3.3, 3.4 and 3.5.
+
+- Articles are ordered by `startPage`, then by `endPage`. An article with only `startPage` counts as ending on that page, so `5` comes before `5-9`.
+- Roman numerals come first, then pages that start with a letter, then pages that start with a number, and articles without pages come last. For example: `i`, `iv`, `A1`, `e9`, `e10`, `1`, `12`, `12a`, `100`.
+- Roman numerals are compared by their value (`ix` before `xii`), in upper or lower case. Other pages are compared naturally, so `e9` comes before `e10`.
+- A single letter that is also a roman numeral (`i`, `v`, `x`, `l`, `c`, `d`, `m`) is read as a letter when the same issue has a page made of another single letter, such as `a` or `b`. An issue paged `a`, `b`, `c`, `d` is therefore kept in alphabetical order.
+- Articles with the same pages, and articles without pages, keep their order: articles already in the issue first, in their current order, then imported articles in the order of their rows in the CSV.
+- An order set by hand on the issue's table of contents is replaced by this order the next time rows are imported into that issue.
+- A dry run does not change the article order.
+
+The issue "Page Order Examples" (volume 7, number 1) in the sample files shows these rules: [OJS 3.3](../examples/3.3/issues/single_locale_single_version.csv), [OJS 3.4](../examples/3.4/issues/single_version_issues.csv), [OJS 3.5](../examples/3.5/issues/single_locale_single_version.csv). Its rows are listed out of order in the CSV, and after the import the articles appear as `i-ii`, `iii-iv`, `A1-A6`, `1-11`, `12-20`, `21`, then the article without pages.
+
 ### Issue galleys and cover image
 
 `issueGalleyFilenames`, `issueGalleyLabels` and `issueCoverImage` belong to the issue, not to the article on the row. They work the same way in OJS 3.3, 3.4 and 3.5.
@@ -364,6 +378,8 @@ For an import into OJS 3.3, see the [OJS 3.3 locales table](localesTable/ojs-33-
 - When only `endPage` is filled, or both are left empty, the pages field is left empty.
 
 These fields are not localized. The same page values apply to every locale of the article.
+
+The pages also set the order of the articles in their issue. See [Article order](#article-order).
 
 ### Galley locales
 
