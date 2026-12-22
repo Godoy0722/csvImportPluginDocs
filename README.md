@@ -8,7 +8,7 @@ This plugin allows administrators to import users and issues with their associat
 
 ### Web Interface
 
-Navigate to **Tools → Import/Export → CSV Import Plugin**, select the import type (Issues or Users), upload your CSV file or a ZIP archive, optionally enable Data Validation Mode, and click **Import**. See [Web Interface Usage](docs/web-interface.md) for details.
+Navigate to **Tools → Import/Export → CSV Import Plugin**. In the **Import** tab, select the import type (Issues or Users), upload your CSV file or a ZIP archive, optionally enable Data Validation Mode, and click **Import**. If your CSV's columns don't match the plugin's, use the **Standardize CSV** tab first to download a copy with the right columns. See [Web Interface Usage](docs/web-interface.md) for details.
 
 ### CLI
 
@@ -24,12 +24,18 @@ Import issues:
 php tools/importExport.php CSVImportPlugin issues [username] [pathToFolderWithCsvFiles]
 ```
 
+Standardize a CSV's columns:
+
+```bash
+php plugins/importexport/csv/tools/fixCsvColumns.php <issues|users> <csvFile>
+```
+
 See [CLI Usage](docs/cli-usage.md) for parameter details and examples.
 
 ## Documentation
 
-- [Web Interface Usage](docs/web-interface.md) — import via the OJS GUI
-- [CLI Usage](docs/cli-usage.md) — import from the command line
+- [Web Interface Usage](docs/web-interface.md) — standardize and import via the OJS GUI
+- [CLI Usage](docs/cli-usage.md) — standardize and import from the command line
 - [CSV Format](docs/csv-format.md) — column reference for users and issues CSVs
 - [Multi-Locale Support](docs/multi-locale.md) — import articles in multiple languages
 - [Article Versions](docs/article-versions.md) — track revisions of the same article

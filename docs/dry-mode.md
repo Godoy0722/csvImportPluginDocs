@@ -99,6 +99,8 @@ fi
    php tools/importExport.php CSVImportPlugin issues admin /path/to/csv_files/
    ```
 
-8. **`invalid_*` files from dry-mode**: Since dry-mode creates `invalid_*.csv` files, these will be automatically skipped on subsequent runs (both dry-mode and real imports). Delete or move them before re-running if you want a clean validation.
+8. **DOI URL file**: For issue imports, dry-mode does not create the [DOI URL file](web-interface.md#the-doi-url-file). The report ends by saying where a real import would create it and how many DOIs it would list, or that it would not be created because none of the articles has a DOI.
+
+9. **`invalid_*` files from dry-mode**: Since dry-mode creates `invalid_*.csv` files, these will be automatically skipped on subsequent runs (both dry-mode and real imports). Delete or move them before re-running if you want a clean validation.
 
 [← Prev: Supplementary Files Descriptions](supplementary-files.md) | [README](../README.md) | [Next: Troubleshooting →](troubleshooting.md)

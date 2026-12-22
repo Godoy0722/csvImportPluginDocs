@@ -26,6 +26,7 @@
    - Error: `Row doesn't contain all fields` or `Verify the required fields for this row`
    - Solution:
      - Check that all columns are present in the CSV header, including the non-required ones. It's ok for the non-required columnns to be empty as long as the header is present.
+     - Run the CSV through the **Standardize CSV** tab (or `plugins/importexport/csv/tools/fixCsvColumns.php`) to put its columns in the expected order, add the missing ones and drop unknown ones. See [Standardizing a CSV](web-interface.md#standardizing-a-csv).
      - Ensure all rows have the same number of fields as the header
      - Verify there are no empty lines in the CSV file
      - Check for proper CSV escaping of fields containing commas or quotes

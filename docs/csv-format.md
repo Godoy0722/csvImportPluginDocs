@@ -231,6 +231,7 @@ Only fill in the `doi` column if the article was **already published with a DOI 
 
 - If your journal does **not** yet use DOIs and you are just starting out, **leave this column empty**. After migration you can enable and configure DOIs under **Settings → Distribution** (set your DOI prefix and pattern there), then open the **DOIs** page in the main menu and use its bulk **Assign** action to **batch-assign DOIs** to your articles at once. Letting OJS generate them keeps your DOIs consistent and avoids duplicates.
 - Do **not** invent DOIs to fill the column — an unregistered DOI will not resolve.
+- After the import, the [DOI URL file](web-interface.md#the-doi-url-file) lists each imported DOI with the URL of its new article page, for example to update where the DOIs resolve.
 
 ### Sections and categories
 
