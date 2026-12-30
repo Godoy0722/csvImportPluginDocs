@@ -49,6 +49,10 @@
      - Ensure usernames and emails are unique when creating **new** users
      - Check for case sensitivity in usernames/emails
 
+   - Error: `Invalid email "[email]"`
+   - Solution:
+     - Write a complete email address, such as `homer@example.com`, without spaces
+
 6. **Role or Subscription Issues**
    - Error: `Role "[role]" doesn't exist` or `Invalid subscription type with ID [id]`
    - Solution:

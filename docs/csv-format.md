@@ -13,7 +13,7 @@ Make sure to follow this CSV structure with all headers present, including the n
 | journalPath | Yes | Path of the journal | leo | n/a
 | firstname | Yes | User's first name | Homer | Yes
 | lastname | No | User's last name | Simpson | Yes
-| email | Yes | User's email address | homer@example.com | No - keep original
+| email | Yes | User's email address. A row with an invalid email is rejected | homer@example.com | No - keep original
 | affiliation | No | User's affiliation | University of British Columbia | Yes
 | country | No | Two-letter country code | CA | Yes
 | username | Yes | Username for login | hsimpson | No (new users only)
