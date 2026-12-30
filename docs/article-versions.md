@@ -33,7 +33,7 @@ When you provide these fields in your CSV:
 3. **Required Fields**:
    - **Version 1** must include the required fields: `articleTitle`, `authors`, and `datePublished`. `datePublished` is the publication date when that version is published, and the submission date when that version is queued or scheduled
    - **Versions > 1** can include only the fields you want to update (partial updates)
-   - Fields not provided in higher versions inherit values from the previous version. A queued or scheduled version does not inherit a publication date. The date on the first row is the date the article was submitted
+   - Fields not provided in higher versions inherit values from the previous version. Texts, keywords, subjects and supporting agencies are inherited in every language, so a version row replaces only those of its own `locale`. Fields left empty for a language the previous version did not have stay empty in that language. A queued or scheduled version does not inherit a publication date. The date on the first row is the date the article was submitted
 
 4. **Automatic Current Version**:
    - Readers see the latest published version. When no version is published, the editorial workflow opens the latest version
